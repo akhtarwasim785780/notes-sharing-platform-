@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteNest | Notes Sharing Platform</title>
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f8fc;
+            color: #182238;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e7ebf2;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #3157b7;
+        }
+
+        .logo span {
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #5c677b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #3157b7;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn {
+            background: #3157b7;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #254595;
+            transform: translateY(-1px);
+        }
+
+        .outline-btn {
+            background: white;
+            color: #3157b7;
+            border: 1px solid #ccd6ec;
+        }
+
+        .outline-btn:hover {
+            background: #f1f4fc;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 590px;
+
+            padding: 80px 8%;
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #edf2ff,
+                    #ffffff
+                );
+        }
+
+        .badge {
+            display: inline-block;
+
+            background: #e2e9ff;
+            color: #3157b7;
+
+            padding: 7px 13px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: 1.2px;
+        }
+
+        .hero h1 {
+            font-size: 62px;
+            line-height: 1.05;
+
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #3157b7;
+        }
+
+        .hero-description {
+            color: #69758a;
+
+            max-width: 620px;
+
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+
+            margin-top: 28px;
+        }
+
+
+        /* HERO STATS */
+
+        .hero-stats {
+            display: flex;
+            gap: 45px;
+
+            margin-top: 38px;
+        }
+
+        .stat strong {
+            display: block;
+
+            color: #3157b7;
+
+            font-size: 23px;
+        }
+
+        .stat small {
+            color: #788397;
+        }
+
+
+        /* HERO CARD */
+
+        .hero-right {
+            position: relative;
+
+            min-height: 380px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .study-card {
+            width: 360px;
+
+            background: white;
+
+            padding: 45px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            border: 1px solid #e4e8f0;
+
+            box-shadow:
+                0 25px 60px rgba(49, 87, 183, 0.12);
+        }
+
+        .book-icon {
+            font-size: 70px;
+        }
+
+        .study-card h3 {
+            font-size: 27px;
+
+            margin: 12px 0;
+        }
+
+        .study-card p {
+            color: #707b8e;
+        }
+
+        .progress {
+            height: 8px;
+
+            background: #e9edf5;
+
+            border-radius: 20px;
+
+            margin: 25px 0 8px;
+
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+
+            width: 80%;
+            height: 100%;
+
+            background: #3157b7;
+        }
+
+
+        .floating {
+            position: absolute;
+
+            background: white;
+
+            padding: 13px 17px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.08);
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        .floating.one {
+            top: 35px;
+            right: 0;
+        }
+
+        .floating.two {
+            bottom: 35px;
+            left: 0;
+        }
+
+
+        /* =========================
+           GENERAL SECTION
+        ========================= */
+
+        .section {
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 85px 7%;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #3157b7;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+
+            margin: 5px 0;
+        }
+
+        .section-title p {
+            color: #748095;
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .notes-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 20px;
+        }
+
+        .search-box {
+            width: 300px;
+
+            padding: 13px 15px;
+
+            border: 1px solid #d9dfeb;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: white;
+        }
+
+        .search-box:focus {
+            border-color: #3157b7;
+        }
+
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filters {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 9px;
+
+            margin: 25px 0;
+        }
+
+        .filter {
+            background: white;
+
+            border: 1px solid #d8deea;
+
+            border-radius: 20px;
+
+            padding: 9px 15px;
+
+            color: #59657a;
+
+            cursor: pointer;
+        }
+
+        .filter.active {
+            background: #3157b7;
+
+            color: white;
+
+            border-color: #3157b7;
+        }
+
+
+        /* =========================
+           NOTES
+        ========================= */
+
+        .notes-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .note-card {
+            background: white;
+
+            border: 1px solid #e5e9f0;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            transition: 0.25s;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        .note-top {
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+        .document-icon {
+            font-size: 36px;
+        }
+
+        .category {
+            background: #edf2ff;
+
+            color: #3157b7;
+
+            padding: 5px 8px;
+
+            height: fit-content;
+
+            border-radius: 5px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .note-card h3 {
+            font-size: 18px;
+
+            margin: 12px 0 6px;
+        }
+
+        .note-description {
+            color: #6d7789;
+
+            font-size: 14px;
+
+            min-height: 48px;
+        }
+
+        .tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin: 14px 0;
+        }
+
+        .tag {
+            background: #f0f3f9;
+
+            color: #3157b7;
+
+            padding: 4px 8px;
+
+            border-radius: 5px;
+
+            font-size: 11px;
+        }
+
+        .note-meta {
+            display: flex;
+
+            justify-content: space-between;
+
+            border-top: 1px solid #edf0f4;
+
+            padding-top: 13px;
+
+            color: #7a8495;
+
+            font-size: 12px;
+        }
+
+        .preview-btn {
+            width: 100%;
+
+            margin-top: 15px;
+        }
+
+
+        /* =========================
+           UPLOAD SECTION
+        ========================= */
+
+        .upload-wrapper {
+            display: grid;
+
+            grid-template-columns: 0.8fr 1.2fr;
+
+            gap: 50px;
+
+            background: white;
+
+            border: 1px solid #e4e8ef;
+
+            border-radius: 22px;
+
+            padding: 40px;
+        }
+
+        .upload-info h2 {
+            font-size: 36px;
+
+            margin: 5px 0;
+        }
+
+        .upload-info p {
+            color: #748095;
+        }
+
+        .upload-info ul {
+            list-style: none;
+
+            margin-top: 25px;
+
+            color: #5d697d;
+        }
+
+        .upload-info li {
+            margin: 12px 0;
+        }
+
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+
+            border: 1px solid #d9dfeb;
+
+            border-radius: 9px;
+
+            padding: 12px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #3157b7;
+        }
+
+        textarea.form-control {
+            height: 100px;
+
+            resize: vertical;
+        }
+
+        .two-columns {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        /* FILE */
+
+        .file-box {
+            border: 2px dashed #cbd5e5;
+
+            border-radius: 10px;
+
+            padding: 22px;
+
+            text-align: center;
+
+            color: #69758a;
+
+            cursor: pointer;
+
+            margin-bottom: 15px;
+        }
+
+        .file-box input {
+            display: none;
+        }
+
+        .success-message {
+            margin-top: 10px;
+
+            color: #3157b7;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features {
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 36px;
+
+            margin: 5px 0 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            text-align: left;
+        }
+
+        .feature-card {
+            background: white;
+
+            border: 1px solid #e5e9f0;
+
+            border-radius: 15px;
+
+            padding: 24px;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+        }
+
+        .feature-card h3 {
+            margin: 9px 0;
+        }
+
+        .feature-card p {
+            color: #737e91;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #182238;
+
+            color: white;
+
+            padding: 25px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+        footer span {
+            color: #abb5c7;
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.55);
+
+            z-index: 200;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .modal-content {
+            width: min(430px, 100%);
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            position: relative;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 5px;
+        }
+
+        .modal-content p {
+            color: #788397;
+
+            margin-bottom: 18px;
+        }
+
+        .modal-input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d9dfeb;
+
+            border-radius: 9px;
+
+            margin-bottom: 10px;
+
+            outline: none;
+        }
+
+        .modal-input:focus {
+            border-color: #3157b7;
+        }
+
+        .close {
+            position: absolute;
+
+            right: 14px;
+
+            top: 8px;
+
+            background: none;
+
+            border: none;
+
+            font-size: 28px;
+
+            color: #657084;
+
+            cursor: pointer;
+        }
+
+        .modal-button {
+            width: 100%;
+
+            margin-top: 5px;
+        }
+
+        .preview-area {
+            background: #f5f7fb;
+
+            padding: 22px;
+
+            border-radius: 12px;
+
+            margin: 20px 0;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                padding: 65px 6%;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .upload-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .hero {
+                padding: 50px 5%;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                text-align: center;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .section {
+                padding: 55px 5%;
+            }
+
+            .notes-header {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .notes-grid,
+            .feature-grid,
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .upload-wrapper {
+                padding: 25px;
+            }
+
+            footer {
+                flex-direction: column;
+
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==================================
+         NAVIGATION
+    ================================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span>📚</span>
+            NoteNest
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#notes">
+                Browse Notes
+            </a>
+
+            <a href="#upload">
+                Upload
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </nav>
+
+        <button
+            class="btn primary-btn"
+            onclick="openModal('loginModal')">
+
+            Login
+
+        </button>
+
+    </header>
+
+
+
+    <!-- ==================================
+         HERO
+    ================================== -->
+
+    <section id="home" class="hero">
+
+        <div>
+
+            <span class="badge">
+                STUDENT NOTES COMMUNITY
+            </span>
+
+            <h1>
+
+                Learn smarter.
+                <br>
+
+                <span>
+                    Share better.
+                </span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Discover quality study notes,
+                share your own knowledge,
+                and build a better learning community.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#notes"
+                    class="btn primary-btn">
+
+                    Explore Notes
+
+                </a>
+
+
+                <a
+                    href="#upload"
+                    class="btn outline-btn">
+
+                    Share Your Notes
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div class="stat">
+
+                    <strong>
+                        10K+
+                    </strong>
+
+                    <small>
+                        Notes
+                    </small>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>
+                        2K+
+                    </strong>
+
+                    <small>
+                        Students
+                    </small>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong>
+                        500+
+                    </strong>
+
+                    <small>
+                        Subjects
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="hero-right">
+
+            <div class="floating one">
+                ⭐ 4.9 Rated Notes
+            </div>
+
+
+            <div class="study-card">
+
+                <div class="book-icon">
+                    📖
+                </div>
+
+                <h3>
+                    Study. Share. Grow.
+                </h3>
+
+                <p>
+                    Your academic knowledge
+                    can help someone else succeed.
+                </p>
+
+                <div class="progress">
+
+                    <span></span>
+
+                </div>
+
+                <small>
+                    Community learning
+                </small>
+
+            </div>
+
+
+            <div class="floating two">
+                📥 1,240 Downloads
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         NOTES SECTION
+    ================================== -->
+
+    <section id="notes" class="section">
+
+        <div class="notes-header">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    DISCOVER
+                </span>
+
+                <h2>
+                    Explore Notes
+                </h2>
+
+                <p>
+                    Find useful study material
+                    by subject or search.
+                </p>
+
+            </div>
+
+
+            <input
+                id="searchInput"
+                class="search-box"
+                type="search"
+                placeholder="🔎 Search notes..."
+                oninput="displayNotes()">
+
+        </div>
+
+
+
+        <div class="filters">
+
+            <button
+                class="filter active"
+                onclick="changeCategory('All', this)">
+
+                All
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="changeCategory('Computer Science', this)">
+
+                Computer Science
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="changeCategory('Mathematics', this)">
+
+                Mathematics
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="changeCategory('Engineering', this)">
+
+                Engineering
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="changeCategory('Programming', this)">
+
+                Programming
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="notesContainer"
+            class="notes-grid">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         UPLOAD SECTION
+    ================================== -->
+
+    <section id="upload" class="section">
+
+        <div class="upload-wrapper">
+
+            <div class="upload-info">
+
+                <span class="eyebrow">
+                    SHARE KNOWLEDGE
+                </span>
+
+                <h2>
+                    Upload Your Notes
+                </h2>
+
+                <p>
+                    Help other students by
+                    sharing your best study material.
+                </p>
+
+
+                <ul>
+
+                    <li>
+                        📄 PDF and TXT supported
+                    </li>
+
+                    <li>
+                        🏷️ Add subject and tags
+                    </li>
+
+                    <li>
+                        👥 Share with students
+                    </li>
+
+                    <li>
+                        ⭐ Help others find useful notes
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <form id="uploadForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Note Title
+                    </label>
+
+                    <input
+                        id="noteTitle"
+                        class="form-control"
+                        type="text"
+                        placeholder="e.g. Java OOP Notes"
+                        required>
+
+                </div>
+
+
+                <div class="two-columns">
+
+                    <div class="form-group">
+
+                        <label>
+                            Subject
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            placeholder="e.g. Computer Science"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Institution
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            placeholder="e.g. VGU Jaipur">
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Tags
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="text"
+                        placeholder="Java, OOP, Semester 3">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        placeholder="Write a short description...">
+
+                    </textarea>
+
+                </div>
+
+
+                <label class="file-box">
+
+                    📎 Click to choose PDF / TXT file
+
+                    <input
+                        id="noteFile"
+                        type="file"
+                        accept=".pdf,.txt"
+                        required>
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="btn primary-btn">
+
+                    Upload Note
+
+                </button>
+
+
+                <div
+                    id="uploadMessage"
+                    class="success-message">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         FEATURES
+    ================================== -->
+
+    <section id="about" class="section features">
+
+        <span class="eyebrow">
+            PLATFORM FEATURES
+        </span>
+
+        <h2>
+            Everything students need
+        </h2>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔎
+                </div>
+
+                <h3>
+                    Search & Filter
+                </h3>
+
+                <p>
+                    Quickly find notes using
+                    subjects, tags and keywords.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Note Preview
+                </h3>
+
+                <p>
+                    Preview a note before
+                    downloading or studying it.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    Ratings
+                </h3>
+
+                <p>
+                    Discover highly rated
+                    study material.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Responsive
+                </h3>
+
+                <p>
+                    Use the platform comfortably
+                    on mobile, tablet and desktop.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+        <strong>
+            📚 NoteNest
+        </strong>
+
+        <span>
+            Notes Sharing Platform • Frontend Project
+        </span>
+
+    </footer>
+
+
+
+    <!-- ==================================
+         LOGIN MODAL
+    ================================== -->
+
+    <div
+        id="loginModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close"
+                onclick="closeModal('loginModal')">
+
+                ×
+
+            </button>
+
+
+            <h2>
+                Welcome Back
+            </h2>
+
+            <p>
+                Login to your NoteNest account.
+            </p>
+
+
+            <input
+                class="modal-input"
+                type="email"
+                placeholder="Email">
+
+
+            <input
+                class="modal-input"
+                type="password"
+                placeholder="Password">
+
+
+            <button
+                class="btn primary-btn modal-button"
+                onclick="loginDemo()">
+
+                Login
+
+            </button>
+
+
+            <div
+                id="loginMessage"
+                class="success-message">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================
+         NOTE PREVIEW MODAL
+    ================================== -->
+
+    <div
+        id="previewModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close"
+                onclick="closeModal('previewModal')">
+
+                ×
+
+            </button>
+
+
+            <div
+                id="previewContent"
+                class="preview-area">
+
+            </div>
+
+
+            <button
+                class="btn primary-btn modal-button"
+                onclick="closeModal('previewModal')">
+
+                Close Preview
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        /* ================================
+           NOTES DATA
+        ================================= */
+
+        const notes = [
+
+            {
+                title: "Java OOP Complete Notes",
+                category: "Computer Science",
+                description:
+                    "Classes, objects, inheritance, polymorphism and abstraction.",
+                tags: ["Java", "OOP"],
+                rating: "4.9",
+                views: "1,240"
+            },
+
+
+            {
+                title: "DBMS Module 1 & 2",
+                category: "Computer Science",
+                description:
+                    "DBMS fundamentals, ER model, keys, normalization and SQL.",
+                tags: ["DBMS", "SQL"],
+                rating: "4.8",
+                views: "980"
+            },
+
+
+            {
+                title: "Engineering Mathematics-II",
+                category: "Mathematics",
+                description:
+                    "Vector calculus, Fourier series and important formulas.",
+                tags: ["Maths", "Fourier"],
+                rating: "4.7",
+                views: "756"
+            },
+
+
+            {
+                title: "Data Structures & Algorithms",
+                category: "Programming",
+                description:
+                    "Arrays, linked lists, stacks, queues, searching and sorting.",
+                tags: ["DSA", "Algorithms"],
+                rating: "4.9",
+                views: "1,430"
+            },
+
+
+            {
+                title: "Basic Electrical Engineering",
+                category: "Engineering",
+                description:
+                    "Circuits, AC fundamentals, transformers and electrical machines.",
+                tags: ["BEE", "Electrical"],
+                rating: "4.6",
+                views: "622"
+            },
+
+
+            {
+                title: "Java Programming for Beginners",
+                category: "Programming",
+                description:
+                    "Java syntax, loops, arrays, methods and basic problem solving.",
+                tags: ["Java", "Basics"],
+                rating: "4.8",
+                views: "1,105"
+            },
+
+
+            {
+                title: "Computer System Organization",
+                category: "Engineering",
+                description:
+                    "CPU, memory, I/O organization and computer architecture.",
+                tags: ["CSO", "Architecture"],
+                rating: "4.7",
+                views: "511"
+            },
+
+
+            {
+                title: "Operating System Notes",
+                category: "Computer Science",
+                description:
+                    "Processes, scheduling, memory management and deadlocks.",
+                tags: ["OS", "Processes"],
+                rating: "4.8",
+                views: "890"
+            },
+
+
+            {
+                title: "Web Development Basics",
+                category: "Programming",
+                description:
+                    "HTML, CSS, responsive design and JavaScript fundamentals.",
+                tags: ["HTML", "CSS", "JS"],
+                rating: "4.9",
+                views: "1,870"
+            }
+
+        ];
+
+
+        /* ================================
+           CURRENT CATEGORY
+        ================================= */
+
+        let currentCategory = "All";
+
+
+        /* ================================
+           DISPLAY NOTES
+        ================================= */
+
+        function displayNotes() {
+
+            const container =
+                document.getElementById(
+                    "notesContainer"
+                );
+
+
+            const search =
+                document
+                    .getElementById(
+                        "searchInput"
+                    )
+                    .value
+                    .toLowerCase();
+
+
+            const filteredNotes =
+                notes.filter(note => {
+
+                    const categoryMatch =
+                        currentCategory === "All" ||
+                        note.category === currentCategory;
+
+
+                    const searchableText =
+                        note.title +
+                        " " +
+                        note.description +
+                        " " +
+                        note.tags.join(" ");
+
+
+                    const searchMatch =
+                        searchableText
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    return (
+                        categoryMatch &&
+                        searchMatch
+                    );
+
+                });
+
+
+            if (filteredNotes.length === 0) {
+
+                container.innerHTML = `
+                    <p>
+                        No notes found.
+                        Try another search.
+                    </p>
+                `;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                filteredNotes.map(note => {
+
+                    return `
+
+                        <div class="note-card">
+
+                            <div class="note-top">
+
+                                <span class="document-icon">
+                                    📄
+                                </span>
+
+                                <span class="category">
+                                    ${note.category}
+                                </span>
+
+                            </div>
+
+
+                            <h3>
+                                ${note.title}
+                            </h3>
+
+
+                            <p class="note-description">
+                                ${note.description}
+                            </p>
+
+
+                            <div class="tags">
+
+                                ${note.tags
+                                    .map(tag => `
+                                        <span class="tag">
+                                            ${tag}
+                                        </span>
+                                    `)
+                                    .join("")
+                                }
+
+                            </div>
+
+
+                            <div class="note-meta">
+
+                                <span>
+                                    ⭐ ${note.rating}
+                                </span>
+
+                                <span>
+                                    👁 ${note.views}
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                class="btn outline-btn preview-btn"
+                                onclick='previewNote(${JSON.stringify(note)})'>
+
+                                Preview Note
+
+                            </button>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+        }
+
+
+        /* ================================
+           CHANGE CATEGORY
+        ================================= */
+
+        function changeCategory(
+            category,
+            button
+        ) {
+
+            currentCategory = category;
+
+
+            document
+                .querySelectorAll(".filter")
+                .forEach(btn => {
+
+                    btn.classList.remove(
+                        "active"
+                    );
+
+                });
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            displayNotes();
+
+        }
+
+
+        /* ================================
+           PREVIEW NOTE
+        ================================= */
+
+        function previewNote(note) {
+
+            const content =
+                document.getElementById(
+                    "previewContent"
+                );
+
+
+            content.innerHTML = `
+
+                <span class="eyebrow">
+                    ${note.category}
+                </span>
+
+
+                <h2>
+                    ${note.title}
+                </h2>
+
+
+                <p>
+                    ${note.description}
+                </p>
+
+
+                <div class="tags">
+
+                    ${note.tags
+                        .map(tag => `
+                            <span class="tag">
+                                ${tag}
+                            </span>
+                        `)
+                        .join("")
+                    }
+
+                </div>
+
+
+                <p>
+
+                    ⭐ Rating:
+                    <strong>
+                        ${note.rating}
+                    </strong>
+
+                    <br>
+
+                    👁 Views:
+                    <strong>
+                        ${note.views}
+                    </strong>
+
+                </p>
+
+
+                <br>
+
+
+                <p>
+
+                    <strong>
+                        Frontend Demo
+                    </strong>
+
+                    <br>
+
+                    This is the note preview
+                    area. In the future,
+                    a real PDF viewer can
+                    be connected here.
+
+                </p>
+
+            `;
+
+
+            openModal(
+                "previewModal"
+            );
+
+        }
+
+
+        /* ================================
+           UPLOAD FORM
+        ================================= */
+
+        document
+            .getElementById(
+                "uploadForm"
+            )
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const file =
+                        document
+                            .getElementById(
+                                "noteFile"
+                            )
+                            .files[0];
+
+
+                    if (!file) {
+
+                        return;
+
+                    }
+
+
+                    document
+                        .getElementById(
+                            "uploadMessage"
+                        )
+                        .textContent =
+                        "✓ " +
+                        file.name +
+                        " selected successfully. " +
+                        "Frontend upload demo completed.";
+
+
+                    this.reset();
+
+                }
+            );
+
+
+        /* ================================
+           LOGIN
+        ================================= */
+
+        function loginDemo() {
+
+            document
+                .getElementById(
+                    "loginMessage"
+                )
+                .textContent =
+                "✓ Demo login successful.";
+
+        }
+
+
+        /* ================================
+           OPEN MODAL
+        ================================= */
+
+        function openModal(id) {
+
+            document
+                .getElementById(id)
+                .style.display =
+                "flex";
+
+        }
+
+
+        /* ================================
+           CLOSE MODAL
+        ================================= */
+
+        function closeModal(id) {
+
+            document
+                .getElementById(id)
+                .style.display =
+                "none";
+
+        }
+
+
+        /* ================================
+           CLOSE MODAL BY CLICKING OUTSIDE
+        ================================= */
+
+        window.addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target.classList
+                        .contains("modal")
+                ) {
+
+                    event.target.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        /* ================================
+           INITIALIZE
+        ================================= */
+
+        displayNotes();
+
+    </script>
+
+</body>
+</html>
